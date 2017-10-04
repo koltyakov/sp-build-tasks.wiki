@@ -34,5 +34,5 @@ Masterpage sources should be placed in:
     - frankfurt.2016.hbs
     - frankfurt.2013.hbs
 
-Where `frankfurt` is a `masterpageCodeName` sample, `2016` or `2013` parts are `platformVersion`s.
+Where `frankfurt` is a `masterpageCodeName` sample, `2016` or `2013` parts are `platformVersion`'s.
 .hbs is a handlebars, masterpage .aspx's content should be copied to the .hbs initially. 
