@@ -4,7 +4,7 @@ Build tools map local `dist` folder with remote target folder in SharePoint with
 
 SharePoint mapping paths are configured in `./config/app.json` within the following parameters:
 
-```javascrip
+```javascript
 {
   ...
   "spFolder": "_catalogs/masterpage/spf",
