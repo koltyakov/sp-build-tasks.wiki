@@ -11,10 +11,16 @@ Webpack build process can be tweaked in `./config/app.json` within the following
   ...
   // webpackItemsMap: Array or entry/target script pairs
   "webpackItemsMap": [{
-    "entry": "./src/scripts/scriptName.ts", // Relative path to .ts, .js file within the project's folder structure
-    "target": "scriptName.js", // Relative path to output bundle script within `./dist/stripts` folder
-    "webpackConfig": {} // Optional Webpack configuration which is added to webpack configs for a specific entry point 
+    "entry": "./src/scripts/scriptName.ts",
+      // Relative path to .ts, .js file within the project's folder structure
+    "target": "scriptName.js", 
+      // Relative path to output bundle script within `./dist/stripts` folder
+    "webpackConfig": {} 
+      // Optional Webpack configuration which is added 
+      // to webpack's configs for a specific entry point 
   }],
-  "webpackConfig": {} // Optional Webpack configuration which is added to webpack configs for all entry points
+  "webpackConfig": {} 
+    // Optional Webpack configuration which is added 
+    // to webpack's configs for all entry points
 }
 ```
