@@ -19,8 +19,9 @@ Webpack build process can be tweaked in `./config/app.json` within the following
       // Optional Webpack configuration which is added 
       // to webpack's configs for a specific entry point 
   }],
-  "webpackConfig": {} 
+  "webpackConfig": {},
     // Optional Webpack configuration which is added 
     // to webpack's configs for all entry points
+  ...
 }
 ```
