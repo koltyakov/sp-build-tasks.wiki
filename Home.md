@@ -26,8 +26,8 @@ yo sppp
 
 ## [Build options](https://github.com/koltyakov/sp-build-tasks/wiki/Build-options)
 
-For tasks execution some of them should be configured. This wiki sections describes settings layer options.
+For tasks execution, some of them should be configured. These wiki sections describe settings layer options.
 
 ## [Tasks](https://github.com/koltyakov/sp-build-tasks/wiki/Tasks)
 
-Get ready for automation fun an running tasks!
+Get ready for automation fun running tasks!
