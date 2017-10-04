@@ -152,7 +152,7 @@ gulp watch
 ```
 
 Watches local files for changes and initiates build and publishing of changed sources.
-The tasks watches for following sources:
+The task watches for following sources:
 - src
   - masterpage
     - [watches masterpage .hbs]
@@ -230,7 +230,7 @@ Compiles .ts files.
 gulp tslint
 ```
 
-Check.ts files with TSLint.
+Checks .ts files with TSLint.
 
 ## Clean
 
