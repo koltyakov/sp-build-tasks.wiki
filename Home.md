@@ -1,5 +1,33 @@
-Welcome to the `sp-build-tasks` wiki!
+# sp-build-tasks - SharePoint front-end projects automation and tasks tool-belt
 
-# [Tasks](https://github.com/koltyakov/sp-build-tasks/wiki/Tasks)
+The library was designed for usage with [SharePoint Push-n-Pull](https://github.com/koltyakov/generator-sppp) Yeoman generator but can be used as a stand-alone package as well.
 
-# [Build options](https://github.com/koltyakov/sp-build-tasks/wiki/Build-options)
+## Recommended usage
+
+### Check prerequisites
+
+- Node.js
+- NPM or Yarn
+- Yeoman
+- SPPP Yeoman generator
+- TypeScript
+
+```bash
+npm install yarn yo generator-sppp typescript ts-lint -g
+```
+
+### Create a scaffolder project
+
+Run `yo sppp` in blank folder for a new project.
+
+```bash
+yo sppp
+```
+
+## [Build options](https://github.com/koltyakov/sp-build-tasks/wiki/Build-options)
+
+For tasks execution some of them should be configured. This wiki sections describes settings layer options.
+
+## [Tasks](https://github.com/koltyakov/sp-build-tasks/wiki/Tasks)
+
+Get ready for automation fun an running tasks!
