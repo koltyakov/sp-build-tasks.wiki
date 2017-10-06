@@ -2,6 +2,20 @@ Build options are a layer of settings which can be defined for a project to set 
 
 Settings are stored in `./config/app.json` file.
 
+### Schema
+
+It's possible to reference schema definition in the setting:
+
+```json
+{
+  "$schema": "../node_modules/sp-build-tasks/schema/v1/sppp.json"
+}
+```
+
+Available properties should be shown with intellisense in a very user-friendly way:
+
+![Schema](https://user-images.githubusercontent.com/7816483/31273438-544441c8-aa97-11e7-8d6d-502ffc25b542.png)
+
 ### Example setup:
 
 ```json
