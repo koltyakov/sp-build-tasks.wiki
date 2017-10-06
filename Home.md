@@ -1,3 +1,5 @@
+![Banner](https://raw.githubusercontent.com/koltyakov/sp-build-tasks/master/docs/sp-build-tasks.png)
+
 # sp-build-tasks - SharePoint front-end projects automation and tasks tool-belt
 
 The library was designed for usage with [SharePoint Push-n-Pull](https://github.com/koltyakov/generator-sppp) Yeoman generator but can be used as a stand-alone package as well.
