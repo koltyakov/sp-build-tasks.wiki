@@ -15,7 +15,7 @@ The library was designed for usage with [SharePoint Push-n-Pull](https://github.
 - TypeScript
 
 ```bash
-npm install yarn yo generator-sppp typescript ts-lint -g
+npm install yarn yo generator-sppp typescript tslint -g
 ```
 
 ### Create a scaffolder project
