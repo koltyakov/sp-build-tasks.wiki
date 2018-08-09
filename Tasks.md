@@ -6,54 +6,17 @@ gulp --tasks
 
 ```bash
 ├── config
-├─┬ pull
-│ └── config
-├─┬ push
-│ └── config
-├─┬ reload:install
-│ └── config
-├─┬ reload:retract
-│ └── config
-├─┬ masterpage:restore
-│ └── config
-├─┬ masterpage:apply
-│ ├── logo:apply
-│ └── config
-├─┬ logo:apply
-│ └── config
-├─┬ build
-│ ├── build:webpack
-│ ├── build:css-custom
-│ ├── build:copy-assets
-│ ├── build:js-libs
-│ ├── build:css-libs
-│ ├── build:masterpage
-│ ├── build:layouts
-│ └── build:webparts
-├─┬ build:js-libs
-│ └── config
-├─┬ build:webpack
-│ └── config
-├─┬ build:css-libs
-│ └── config
-├─┬ build:css-custom
-│ └── config
-├─┬ build:copy-assets
-│ └── config
-├─┬ build:masterpage
-│ └── config
-├─┬ build:layouts
-│ └── config
-├─┬ build:webparts
-│ └── config
-├─┬ watch
-│ └── config
-├─┬ live
-│ └── config
-├─┬ tsc
-│ └── config
-├── tslint
-└── clean
+├── pull
+├── push
+├── live-reload
+├── masterpage
+├── custom-actions
+├── build
+├── watch
+├── live
+├── clean
+├── analyze
+└── features:disable-mds
 ```
 
 ## Config
@@ -63,11 +26,18 @@ gulp config
 ```
 
 Inits SharePoint credentials prompt wizard.
-Wizard is implemented гыштп [node-sp-auth-config](https://github.com/koltyakov/node-sp-auth-config) library.
+
+Wizard is implemented using [node-sp-auth-config](https://github.com/koltyakov/node-sp-auth-config) library.
 
 After config is done, auth settings are dumped to './config/private.json'.
 
-Second run of the task checks './config/private.json' and do not prompt if it exists and all parameters for a specific are auth strategy are provided.
+The second run of the task checks './config/private.json' and do not prompt if it exists and all parameters for a specific are auth strategy are provided.
+
+To force prompts dialog use:
+
+```bash
+gulp config --init
+```
 
 ## Pull
 
@@ -76,6 +46,7 @@ gulp pull
 ```
 
 Initiates download of all remote assets from `spFolder` to `./dist` folder.
+
 This task can be useful if one is intended to check if the assets in SharePoint had been changed since last publish or in migration scenarios when some assets are already created in SharePoint (with SharePoint Designer, for instance).
 
 ## Build front-end
@@ -86,53 +57,34 @@ gulp build
 
 Build task combines multiple build actions, such as:
 
-### Bundling scripts (typescript, javascript)
+### Production build
 
 ```bash
-gulp build:webpack
+gulp build --prod
 ```
 
-### Bundling custom styles from SCSS
+Used with Webpack build.
+
+### Build subtasks
+
+A specific subtasks can be provided as `gulp build` parameters:
+
+Parameter | Description
+----------|------------
+--webpack | webpack'ing .ts to single app.js buldle
+--css-custom | bundling custom css (from .scss)
+--copy-assets | copying static content
+--js-libs | bundling JavaScript libraries
+--css-libs | bundling CSS libraries or custom .css
+--masterpage | .hbs to .masterpage
+--layouts | .hbs to .aspx layouts
+--webparts | compiles .hbs CEWPs
 
 ```bash
-gulp build:css-custom
+gulp build --prod --webpack --webparts
 ```
 
-### Copying static resources
-
-```bash
-gulp build:copy-assets
-```
-
-### Bundling 3-rd party script libraries
-
-```bash
-gulp build:js-libs
-```
-
-### Bundling 3-rd party styles (CSS) libraries
-
-```bash
-gulp build:css-libs
-```
-
-### Compiling masterpage template
-
-```bash
-gulp build:masterpage
-```
-
-### Compiling layouts templates
-
-```bash
-gulp build:layouts
-```
-
-### Compiling content editor sources webparts
-
-```bash
-gulp build:webparts
-```
+Starts webparts and webpack tasks, also uses production build configs.
 
 ## Publish (push)
 
@@ -152,7 +104,9 @@ gulp watch
 ```
 
 Watches local files for changes and initiates build and publishing of changed sources.
-The task watches for following sources:
+
+The task watches for the following sources:
+
 - src
   - masterpage
     - [watches masterpage .hbs]
@@ -165,6 +119,12 @@ The task watches for following sources:
   - webpartc
     - [watches for .hbs files changes]
 
+### Watch in productions mode
+
+```bash
+gulp watch --prod
+```
+
 ### Watch with page live-reload
 
 ```bash
@@ -172,6 +132,7 @@ gulp live
 ```
 
 Does the same as `gulp watch`, but also emits changed files paths within the live-reload local server.
+
 Implements socket proactive reload using [sp-live-reload](https://github.com/koltyakov/sp-live-reload) library.
 
 ## Deployment helpers
@@ -179,27 +140,21 @@ Implements socket proactive reload using [sp-live-reload](https://github.com/kol
 ### Apply custom masterpage
 
 ```bash
-gulp masterpage:apply
+gulp masterpage
 ```
 
-Applyis custom masterpage to the SPWeb. 
+Applies custom masterpage to the SPWeb. 
 
 ### Restore Seattle masterpage
 
 ```bash
-gulp masterpage:restore
-```
-
-### Apply custom logo
-
-```bash
-gulp logo:apply
+gulp masterpage --uninstall
 ```
 
 ### Live-reload install
 
 ```bash
-gulp reload:install
+gulp reload
 ```
 
 Installs live-reload client script globally on SPWeb as a User ScriptLink custom action.
@@ -207,30 +162,24 @@ Installs live-reload client script globally on SPWeb as a User ScriptLink custom
 ### Live-reload uninstall
 
 ```bash
-gulp reload:retract
+gulp reload --uninstall
 ```
 
 Remove live-reload client script custom action from SPWeb.
 
-## Other
-
-### TypeScript
-
-#### Compile
+### Custom actions
 
 ```bash
-gulp tsc
+gulp custom-actions
 ```
 
-Compiles .ts files.
-
-#### Linting
+Provisions custom actions from `app.json` settings.
 
 ```bash
-gulp tslint
+gulp custom-actions --uninstall
 ```
 
-Checks .ts files with TSLint.
+Removes custom actions based on project namespace prefix.
 
 ## Clean
 
@@ -238,5 +187,12 @@ Checks .ts files with TSLint.
 gulp clean
 ```
 
-Deletes `./dist` folder. 
-The task is used as a child in a build process to clean up `./dist` before building from sources.
+Deletes `./dist` and temporary fonders. 
+
+## Analyze
+
+```bash
+gulp analyze
+```
+
+Initiates bundles analyzer.
